@@ -28,3 +28,20 @@
 - **Referensintegritet:** Säkerställer att en främmande nyckel hänvisar till en rad som faktiskt finns i den andra tabellen.
 
 **Kom ihåg:** Primärnyckeln identifierar en rad, främmande nyckeln kopplar ihop tabeller och relationerna beskriver hur tabellernas rader hör ihop.
+
+# 1.3 Normalisering i praktiken
+
+**Normalisering** innebär att organisera data i flera tabeller för att undvika onödig dubbellagring och minska risken för fel.
+
+- **Första normalformen (1NF):** Varje fält ska innehålla ett värde, inte en lista. Varje rad ska kunna identifieras med en nyckel.
+- **Andra normalformen (2NF):** Tabellen ska uppfylla 1NF. Alla kolumner som inte ingår i nyckeln ska bero på hela primärnyckeln, inte bara en del av den.
+- **Tredje normalformen (3NF):** Tabellen ska uppfylla 2NF. Kolumner som inte ingår i nyckeln ska inte vara beroende av andra kolumner som inte heller ingår i nyckeln.
+
+**Exempel:** Om en elev läser flera kurser behöver elevens namn inte upprepas vid varje kursregistrering. Lägg i stället elever, kurser och kursregistreringar i separata tabeller och koppla ihop dem med nycklar.
+
+**Varför normalisera?**
+- Undvika att samma uppgifter lagras på flera ställen.
+- Minska risken för motstridiga uppgifter.
+- Göra det enklare att lägga till, ändra och ta bort information.
+
+**Kom ihåg:** 1NF handlar om enskilda värden, 2NF om beroenden till hela nyckeln och 3NF om att undvika beroenden mellan kolumner utanför nyckeln. Målet är en tydlig databasstruktur, inte så många tabeller som möjligt.

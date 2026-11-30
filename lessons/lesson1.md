@@ -16,3 +16,15 @@
 - En rad representerar en specifik händelse eller förekomst, inte nödvändigtvis ett unikt objekt. Samma bok kan exempelvis förekomma på flera utlåningsrader.
 - Data måste tolkas i sitt sammanhang. Ett resultat visar vad som registrerats, men inte alltid varför något har hänt.
 - SQL används för att hämta rätt data för vidare analys, exempelvis i Python.
+
+# 1.2 Nycklar och relationer
+
+- **Primärnyckel (PK):** Identifierar varje rad unikt i en tabell. Värdet måste vara unikt och får aldrig vara NULL.
+- **Främmande nyckel (FK):** Hänvisar till en primärnyckel i en annan tabell och skapar en koppling mellan tabellerna.
+- **En till många (1:N):** En rad i en tabell kan kopplas till flera rader i en annan. Exempel: En medlem kan ha flera utlåningar. Den främmande nyckeln placeras på många-sidan.
+- **En till en (1:1):** En rad i en tabell kan kopplas till högst en rad i en annan tabell.
+- **Många till många (M:N):** Flera rader i två tabeller kan kopplas till varandra. Löses med en kopplingstabell som innehåller främmande nycklar till båda tabellerna.
+- **Sammansatt primärnyckel:** Flera kolumner kombineras för att identifiera en rad unikt. Det är kombinationen som måste vara unik, inte varje värde för sig.
+- **Referensintegritet:** Säkerställer att en främmande nyckel hänvisar till en rad som faktiskt finns i den andra tabellen.
+
+**Kom ihåg:** Primärnyckeln identifierar en rad, främmande nyckeln kopplar ihop tabeller och relationerna beskriver hur tabellernas rader hör ihop.

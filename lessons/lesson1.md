@@ -45,3 +45,27 @@
 - Göra det enklare att lägga till, ändra och ta bort information.
 
 **Kom ihåg:** 1NF handlar om enskilda värden, 2NF om beroenden till hela nyckeln och 3NF om att undvika beroenden mellan kolumner utanför nyckeln. Målet är en tydlig databasstruktur, inte så många tabeller som möjligt.
+
+# 1.4 Läs och förstå ett databasschema
+
+Ett **databasschema** beskriver hur en databas är uppbyggd: vilka tabeller, kolumner, nycklar, datatyper och relationer som finns.
+
+- **ER-diagram:** Visar tabellerna och hur de hänger ihop.
+- **Primärnyckel (PK):** Identifierar varje rad unikt i en tabell.
+- **Främmande nyckel (FK):** Kopplar ihop tabeller genom att hänvisa till en annan tabells primärnyckel.
+- **NULL:** Betyder att ett värde saknas. Kolumnen tillåter att värdet saknas.
+- **NOT NULL:** Innebär att kolumnen måste innehålla ett värde.
+
+**Vanliga datatyper i SQL Server:**
+- `int` – heltal.
+- `nvarchar` – text med stöd för olika språk och tecken.
+- `date` – datum utan klockslag.
+- `decimal` – exakta decimaltal, exempelvis priser.
+- `float` – ungefärliga decimaltal.
+
+**Bra att veta:**
+- Telefonnummer och postnummer lagras ofta som text eftersom de kan innehålla inledande nollor.
+- `IDENTITY` används i SQL Server för automatisk numrering av ID-värden.
+- `decimal(8,2)` innebär totalt 8 siffror, varav 2 decimaler.
+
+**Kom ihåg:** Ett databasschema är en karta över databasen. Det visar hur informationen är organiserad och hur tabellerna kopplas ihop, men inte vilka uppgifter som faktiskt finns lagrade i tabellerna.

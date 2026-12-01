@@ -69,3 +69,66 @@ Ett **databasschema** beskriver hur en databas är uppbyggd: vilka tabeller, kol
 - `decimal(8,2)` innebär totalt 8 siffror, varav 2 decimaler.
 
 **Kom ihåg:** Ett databasschema är en karta över databasen. Det visar hur informationen är organiserad och hur tabellerna kopplas ihop, men inte vilka uppgifter som faktiskt finns lagrade i tabellerna.
+
+# 1.6 Från modell till tabeller och data
+
+En datamodell beskriver hur information organiseras i tabeller och hur tabellerna hänger ihop.
+
+När modellen skapas i SQL bestämmer man:
+- Tabeller och kolumner.
+- Datatyper.
+- Nycklar och regler (constraints).
+
+En tabell kan finnas utan att innehålla någon data.
+
+## Databasens tabeller
+
+Exempel från bibliotekets databas:
+
+| Tabell | Innehåll |
+|---|---|
+| `Members` | Medlemmar |
+| `MemberTypes` | Medlemstyper |
+| `Loans` | Lån mellan medlemmar och böcker |
+| `Countries` | Länder |
+| `Authors` | Författare |
+| `Books` | Böcker |
+| `BooksAuthors` | Koppling mellan böcker och författare |
+
+Att dela upp exempelvis `Name` i `FirstName` och `LastName` kan underlätta sökning och sortering. Det är ett designval, inte ett krav för första normalformen.
+
+## Viktiga SQL-kommandon
+
+| Kommando | Funktion |
+|---|---|
+| `CREATE DATABASE` | Skapar en databas |
+| `CREATE TABLE` | Skapar en tabell |
+| `INSERT INTO` | Lägger till data (rader) |
+| `SELECT` | Hämtar data |
+| `USE` | Väljer databas |
+
+**Skillnaden mellan CREATE och INSERT:**
+- `CREATE TABLE` skapar tabellens struktur.
+- `INSERT INTO` lägger till poster i tabellen.
+
+I CRUD motsvarar `INSERT` operationen Create.
+
+## Datatyper och constraints
+
+När en tabell skapas bestäms varje kolumns datatyp och vilka regler som gäller.
+
+Exempel:
+
+```sql
+CREATE TABLE MemberTypes (
+    MemberTypesId int IDENTITY(1,1) PRIMARY KEY,
+    TypeName nvarchar(20) NOT NULL UNIQUE
+);
+```
+
+- `int` – heltal.
+- `IDENTITY(1,1)` – automatiskt löpnummer som börjar på 1 och ökar med 1.
+- `PRIMARY KEY` – unik identifierare för varje rad.
+- `nvarchar(20)` – text med maximalt 20 tecken.
+- `NOT NULL` – kolumnen får inte vara tom (`NULL`).
+- `UNIQUE` – värdet måste vara unikt.

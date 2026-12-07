@@ -51,3 +51,28 @@ WHERE l.ReturnDate IS NULL
 - För att hitta rader utan matchning kan man använda `WHERE kolumn IS NULL`, exempelvis `WHERE o.OrderId IS NULL`.
 ![Lesson 2.2](../images/lesson2_6.png)
 - **CASE** väljer ett värde beroende på villkor. **COALESCE** returnerar det första värdet som inte är NULL.
+
+# 2.4 - Forma resultat med funktioner
+
+- **CASE** skapar kategorier utifrån villkor. Det första uppfyllda `WHEN` avgör resultatet. `ELSE` används om inget villkor uppfylls.
+- **NULL** betyder saknat eller okänt värde. Det är inte samma sak som `0` eller tom text (`N''`). Använd `IS NULL` för att kontrollera saknade värden.
+- **COALESCE** returnerar det första värdet som inte är `NULL`.
+- **CONCAT** sätter ihop text och behandlar `NULL` som tom text. Strängaddition med `+` ger däremot `NULL` om någon del är `NULL`.
+- Textfunktioner:
+  - `UPPER` / `LOWER` – gör text till stora / små bokstäver.
+  - `TRIM` – tar bort mellanslag i början och slutet.
+  - `SUBSTRING` – hämtar en del av en text.
+  - `REPLACE` – ersätter text.
+  - `CHARINDEX` – hittar textens position.
+  - `LEN` – räknar tecken, men inte avslutande mellanslag.
+- Datumfunktioner:
+  - `DATEADD` – lägger till eller drar ifrån tid.
+  - `DATEDIFF` – räknar passerade gränser för en tidsenhet, inte alltid faktisk förfluten tid.
+  - `YEAR` / `MONTH` – hämtar år / månad.
+  - `GETDATE()` – hämtar aktuellt datum och tid.
+  - `DATENAME` – hämtar exempelvis månadens namn.
+  - `EOMONTH` – ger månadens sista datum.  
+![Lesson 2.2](../images/lesson2_7.png)
+- **CAST** omvandlar ett värde till en annan datatyp. Datatypen påverkar beräkningar: heltalsdivision kan ta bort decimaler. Omvandla därför före divisionen när decimaler behövs.
+- Rätt räkneenhet är viktig vid beräkningar. JOIN kan skapa flera rader för samma kund, vilket kan leda till dubbelräkning.
+- Uttryck i `SELECT` formar resultatet utan att ändra uppgifterna i tabellen.

@@ -38,3 +38,16 @@ WHERE l.ReturnDate IS NULL
 - **Foreign keys** kan hindra radering av rader som andra tabeller hänvisar till. `ON DELETE CASCADE` innebär att kopplade rader också tas bort automatiskt.
 - **Soft delete** innebär att en rad markeras som borttagen i stället för att raderas. Exempelvis kan `IsDeleted = 1` betyda borttagen och `0` betyda aktiv. Raden finns fortfarande kvar i databasen.
 ![Lesson 2.2](../images/lesson2_4.png)
+
+# 2.3 Kombinera tabeller och räkna rätt
+
+- **JOIN** kopplar ihop tabeller genom att matcha gemensamma värden med hjälp av **ON**. En rad kan förekomma flera gånger om den har flera matchningar.
+- **INNER JOIN** visar endast rader som har matchningar i båda tabellerna.
+- **LEFT JOIN** behåller alla rader från den vänstra tabellen, även om matchning saknas. Saknade värden visas som NULL.
+- **RIGHT JOIN** behåller alla rader från den högra tabellen. **FULL JOIN** behåller alla rader från båda tabellerna.
+![Lesson 2.2](../images/lesson2_5.png)
+- **COUNT(*)** räknar alla resultatrader, medan **COUNT(kolumn)** bara räknar värden som inte är NULL. **COUNT(DISTINCT kolumn)** räknar unika värden.
+- **ON** bestämmer vilka rader som matchar. **WHERE** filtrerar resultatet efter kopplingen.
+- För att hitta rader utan matchning kan man använda `WHERE kolumn IS NULL`, exempelvis `WHERE o.OrderId IS NULL`.
+![Lesson 2.2](../images/lesson2_6.png)
+- **CASE** väljer ett värde beroende på villkor. **COALESCE** returnerar det första värdet som inte är NULL.

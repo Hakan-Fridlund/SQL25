@@ -26,3 +26,15 @@ INNER JOIN Members m ON l.MemberId = m.MemberID
 INNER JOIN Books b ON l.BookId = b.BookId  
 WHERE l.ReturnDate IS NULL  
 ```
+
+
+# 2.2  SELECT – Ändra data med kontroll  
+
+- **UPDATE** ändrar befintliga värden i en tabell. **SET** anger vad som ska ändras och **WHERE** väljer vilka rader som påverkas.  
+![Lesson 2.2](../images/lesson2_3.png)
+- **DELETE FROM** tar bort hela rader ur en tabell. Utan WHERE försöker kommandot ta bort alla rader.
+- Kontrollera alltid vilka rader som påverkas innan du kör UPDATE eller DELETE. Ett felaktigt eller saknat WHERE kan ändra eller ta bort mer data än tänkt.
+- **TRANSACTION** samlar ändringar som kan bekräftas med `COMMIT` eller återställas med `ROLLBACK`. ROLLBACK fungerar bara innan transaktionen har bekräftats.
+- **Foreign keys** kan hindra radering av rader som andra tabeller hänvisar till. `ON DELETE CASCADE` innebär att kopplade rader också tas bort automatiskt.
+- **Soft delete** innebär att en rad markeras som borttagen i stället för att raderas. Exempelvis kan `IsDeleted = 1` betyda borttagen och `0` betyda aktiv. Raden finns fortfarande kvar i databasen.
+![Lesson 2.2](../images/lesson2_4.png)
